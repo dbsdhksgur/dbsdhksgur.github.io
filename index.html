@@ -1497,10 +1497,11 @@
         // ===== 연락처 링크 설정 =====
         // 아래 값만 채우면 연락처 아이콘에 링크가 자동으로 연결됩니다.
         // 비워두면("") 기존 '#' 상태로 남아 동작하지 않습니다. (링크는 추후 제공)
+        // url: 실제 이동 주소 / label: 화면에 보일 텍스트(비우면 url에서 자동 생성)
         const contactLinks = {
-            instagram: "",                 // 예: "https://instagram.com/계정명"
-            email: "",                     // 예: "hello@example.com"  (mailto: 자동 처리)
-            github: ""                     // 예: "https://github.com/계정명"
+            instagram: { url: "https://instagram.com/why_w.h", label: "@why_w.h" },
+            email:     { url: "whywhy@kookmin.ac.kr",         label: "whywhy@kookmin.ac.kr" },
+            github:    { url: "https://dbsdhksgur.github.io", label: "dbsdhksgur.github.io" }
         };
 
         function applyContactLinks() {
@@ -1508,20 +1509,16 @@
             const em = document.getElementById('contactEmail');
             const gh = document.getElementById('contactGithub');
 
-            // 링크가 있으면 href 연결 + 표시 텍스트를 실제 주소로, 없으면 '링크 준비 중' 유지
-            if (ig && contactLinks.instagram) {
-                ig.href = contactLinks.instagram;
-                ig.textContent = contactLinks.instagram.replace(/^https?:\/\//, '');
+            // 공통: url 있으면 href·표시텍스트 연결, 없으면 '링크 준비 중' 유지
+            function setLink(el, cfg, hrefBuilder) {
+                if (!el || !cfg || !cfg.url) return;
+                el.href = hrefBuilder ? hrefBuilder(cfg.url) : cfg.url;
+                el.textContent = cfg.label || cfg.url.replace(/^https?:\/\//, '');
             }
-            if (gh && contactLinks.github) {
-                gh.href = contactLinks.github;
-                gh.textContent = contactLinks.github.replace(/^https?:\/\//, '');
-            }
-            if (em && contactLinks.email) {
-                const addr = contactLinks.email.replace(/^mailto:/, '');
-                em.href = 'mailto:' + addr;
-                em.textContent = addr;
-            }
+
+            setLink(ig, contactLinks.instagram);
+            setLink(gh, contactLinks.github);
+            setLink(em, contactLinks.email, (u) => 'mailto:' + u.replace(/^mailto:/, ''));
         }
 
         // Initialization on Load
