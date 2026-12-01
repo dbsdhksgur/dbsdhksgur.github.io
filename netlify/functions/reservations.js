@@ -1,5 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { buildReservationMessage, sendSms } from "./lib/sms.js";
+import { buildReservationEmail, sendEmail } from "./lib/email.js";
 
 // Supabase secret-key 클라이언트 (서버 전용).
 // 신규 키 체계의 secret 키(sb_secret_...)를 우선 사용하고,
@@ -72,6 +73,39 @@ async function sendAndRecordSms(reservation) {
   return sms;
 }
 
+// 입력된 이메일로 예약 확인 메일 발송 + 예약 행에 발송 결과 기록.
+async function sendAndRecordEmail(reservation) {
+  const mail = buildReservationEmail({
+    name: reservation.name,
+    phone: reservation.phone,
+    email: reservation.email,
+    session: reservation.session,
+    partySize: reservation.party_size,
+  });
+
+  let result;
+  try {
+    result = await sendEmail({
+      to: reservation.email,
+      subject: mail.subject,
+      html: mail.html,
+      text: mail.text,
+    });
+  } catch {
+    result = { status: "failed", sentAt: new Date().toISOString() };
+  }
+
+  await supabase
+    .from("reservations")
+    .update({
+      email_status: result.status,
+      email_sent_at: result.sentAt,
+    })
+    .eq("id", reservation.id);
+
+  return result;
+}
+
 // 요청 body에서 예약 id를 안전하게 추출.
 function parseId(body) {
   const id = Number.parseInt(body?.id, 10);
@@ -110,6 +144,7 @@ export default async (req) => {
     if (error) return json({ error: "예약 저장 중 오류가 발생했습니다." }, 500);
 
     const sms = await sendAndRecordSms(reservation);
+    const mail = await sendAndRecordEmail(reservation);
 
     return json(
       {
@@ -123,6 +158,7 @@ export default async (req) => {
           created_at: reservation.created_at,
         },
         sms: { status: sms.status, message: sms.message, sent_at: sms.sentAt },
+        email: { status: mail.status, sent_at: mail.sentAt },
       },
       201
     );
@@ -147,8 +183,9 @@ export default async (req) => {
       return json({ error: "예약 수정 중 오류가 발생했거나 예약을 찾을 수 없습니다." }, 404);
     }
 
-    // 수정된 내용으로 다시 안내 문자 발송
+    // 수정된 내용으로 다시 안내 문자·메일 발송
     const sms = await sendAndRecordSms(reservation);
+    const mail = await sendAndRecordEmail(reservation);
 
     return json(
       {
@@ -163,6 +200,7 @@ export default async (req) => {
           created_at: reservation.created_at,
         },
         sms: { status: sms.status, message: sms.message, sent_at: sms.sentAt },
+        email: { status: mail.status, sent_at: mail.sentAt },
       },
       200
     );
