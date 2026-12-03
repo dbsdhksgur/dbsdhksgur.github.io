@@ -4,7 +4,7 @@
 DB 스키마는 `supabase/migrations/` 에 SQL 마이그레이션으로 **git 버전 관리**됩니다.
 
 ```
-[브라우저]  예약폼 / 방명록
+[브라우저]  예약폼 / 후기
      │  fetch POST
      ▼
 [Netlify Function]  /.netlify/functions/reservations, /guestbook
@@ -20,7 +20,7 @@ DB 스키마는 `supabase/migrations/` 에 SQL 마이그레이션으로 **git �
 | `supabase/config.toml` | Supabase CLI 프로젝트 설정 (`project_id` 포함) |
 | `supabase/migrations/*_init_reservations_guestbook.sql` | 초기 스키마(테이블 + RLS) |
 | `netlify/functions/reservations.js` | 예약 저장 함수 |
-| `netlify/functions/guestbook.js` | 방명록 작성/조회 함수 |
+| `netlify/functions/guestbook.js` | 후기 작성/조회 함수 |
 | `netlify.toml` | functions 디렉터리 + Node 22 빌드 환경 |
 | `.env.example` | 환경변수 템플릿 |
 

@@ -21,7 +21,7 @@ export default async (req) => {
     );
   }
 
-  // --- 방명록 목록 조회 ---
+  // --- 후기 목록 조회 ---
   if (req.method === "GET") {
     const { data, error } = await supabase
       .from("guestbook")
@@ -31,7 +31,7 @@ export default async (req) => {
 
     if (error) {
       return new Response(
-        JSON.stringify({ error: "방명록을 불러오지 못했습니다." }),
+        JSON.stringify({ error: "후기를 불러오지 못했습니다." }),
         { status: 500, headers: jsonHeaders }
       );
     }
@@ -41,7 +41,7 @@ export default async (req) => {
     });
   }
 
-  // --- 방명록 작성 ---
+  // --- 후기 작성 ---
   if (req.method === "POST") {
     let body;
     try {
@@ -77,7 +77,7 @@ export default async (req) => {
 
     if (error) {
       return new Response(
-        JSON.stringify({ error: "방명록 저장 중 오류가 발생했습니다." }),
+        JSON.stringify({ error: "후기 저장 중 오류가 발생했습니다." }),
         { status: 500, headers: jsonHeaders }
       );
     }

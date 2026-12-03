@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- ===== GitHub Pages → Netlify 리다이렉트 =====
-         방명록·예약 등 저장 기능은 Netlify Functions가 있는 Netlify 사이트에서만
+         후기·예약 등 저장 기능은 Netlify Functions가 있는 Netlify 사이트에서만
          동작한다. GitHub Pages(dbsdhksgur.github.io)로 들어온 방문자는 기능이 완전한
          Netlify 사이트로 자동 이동시킨다. Netlify 도메인에서는 아무 일도 하지 않는다.
          (GitHub Pages는 서버 리다이렉트를 지원하지 않아 클라이언트 JS로 처리) -->
@@ -205,7 +205,7 @@
     <!-- JS 비활성 환경 폴백 안내 (GitHub Pages 방문자용, 정식 사이트로 이동 링크) -->
     <noscript>
         <div style="background:#d4af37;color:#000;text-align:center;padding:10px;font-size:14px;">
-            전체 기능(방명록·예약)은
+            전체 기능(후기·예약)은
             <a href="https://canvas-n-glass.netlify.app/" style="color:#000;font-weight:bold;text-decoration:underline;">정식 사이트</a>
             에서 이용하실 수 있습니다.
         </div>
@@ -712,16 +712,16 @@
         </div>
     </section>
 
-    <!-- Guestbook Section -->
+    <!-- Reviews Section -->
     <section id="guestbook" class="py-24 bg-[#12151c] border-t border-gray-800">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             <div class="text-center mb-12">
-                <span class="text-artgold text-xs font-semibold tracking-widest uppercase mb-2 block">Guestbook</span>
+                <span class="text-artgold text-xs font-semibold tracking-widest uppercase mb-2 block">Reviews</span>
                 <h2 class="serif-font text-3xl sm:text-4xl font-bold text-white mb-4">후기</h2>
                 <p class="text-gray-400 max-w-xl mx-auto">명화와 술에 대한 감상, 다녀가신 흔적을 남겨 주세요.</p>
             </div>
 
-            <!-- 방명록 작성 폼 -->
+            <!-- 후기 작성 폼 -->
             <form onsubmit="handleGuestbook(event)" class="bg-artcard rounded-2xl border border-gray-800 p-6 sm:p-8 shadow-xl mb-10 space-y-4">
                 <div>
                     <label class="block text-xs font-medium text-gray-300 mb-1">닉네임</label>
@@ -736,7 +736,7 @@
                 </button>
             </form>
 
-            <!-- 방명록 목록 -->
+            <!-- 후기 목록 -->
             <div id="guestbookList" class="space-y-4">
                 <p class="text-center text-gray-500 text-sm">후기를 불러오는 중...</p>
             </div>
@@ -1475,7 +1475,7 @@
             currentReservation = { id: null, editing: false, phone: '' };
         }
 
-        // ===== Guestbook (Netlify Function + Supabase) =====
+        // ===== Reviews / 후기 (Netlify Function + Supabase) =====
         function escapeHtml(str) {
             return String(str)
                 .replace(/&/g, '&amp;')
