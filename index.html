@@ -1145,6 +1145,7 @@
                     <div class="relative overflow-hidden h-72 sm:h-80 bg-gray-900">
                         <img src="${art.img}" alt="${art.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                         <div class="absolute inset-0 bg-gradient-to-t from-artcard via-transparent to-transparent"></div>
+                        ${art.img.includes('placehold') ? `<span class="absolute bottom-2 left-0 right-0 text-center text-[11px] text-gray-400 px-2">저작권 문제로 placeholder 이미지로 대체합니다</span>` : ``}
                         <span class="absolute top-4 right-4 bg-black/70 backdrop-blur-md px-3.5 py-1 rounded-full text-xs text-artgold font-medium border border-artgold/30">
                             ${art.year}
                         </span>
