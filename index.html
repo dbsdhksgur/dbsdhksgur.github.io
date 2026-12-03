@@ -717,7 +717,7 @@
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             <div class="text-center mb-12">
                 <span class="text-artgold text-xs font-semibold tracking-widest uppercase mb-2 block">Guestbook</span>
-                <h2 class="serif-font text-3xl sm:text-4xl font-bold text-white mb-4">방명록</h2>
+                <h2 class="serif-font text-3xl sm:text-4xl font-bold text-white mb-4">후기</h2>
                 <p class="text-gray-400 max-w-xl mx-auto">명화와 술에 대한 감상, 다녀가신 흔적을 남겨 주세요.</p>
             </div>
 
@@ -732,13 +732,13 @@
                     <textarea name="message" required maxlength="500" rows="3" placeholder="오늘의 감상을 남겨 주세요." class="w-full bg-[#101217] border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-artgold resize-none"></textarea>
                 </div>
                 <button type="submit" id="guestbookSubmitBtn" class="w-full py-3.5 rounded-xl bg-artgold text-black font-bold hover:bg-amber-400 transition-all text-sm shadow-lg shadow-artgold/20 disabled:opacity-60 disabled:cursor-not-allowed">
-                    방명록 남기기
+                    후기 남기기
                 </button>
             </form>
 
             <!-- 방명록 목록 -->
             <div id="guestbookList" class="space-y-4">
-                <p class="text-center text-gray-500 text-sm">방명록을 불러오는 중...</p>
+                <p class="text-center text-gray-500 text-sm">후기를 불러오는 중...</p>
             </div>
         </div>
     </section>
@@ -1497,7 +1497,7 @@
         function renderGuestbook(entries) {
             const list = document.getElementById('guestbookList');
             if (!entries || entries.length === 0) {
-                list.innerHTML = '<p class="text-center text-gray-500 text-sm">아직 남겨진 방명록이 없습니다. 첫 흔적을 남겨 보세요.</p>';
+                list.innerHTML = '<p class="text-center text-gray-500 text-sm">아직 남겨진 후기가 없습니다. 첫 흔적을 남겨 보세요.</p>';
                 return;
             }
             list.innerHTML = entries.map(e => `
@@ -1519,7 +1519,7 @@
                 if (!res.ok) throw new Error(data.error || '불러오기 실패');
                 renderGuestbook(data.entries);
             } catch {
-                list.innerHTML = '<p class="text-center text-gray-500 text-sm">방명록을 불러오지 못했습니다. (로컬 환경에서는 netlify dev 로 실행하세요.)</p>';
+                list.innerHTML = '<p class="text-center text-gray-500 text-sm">후기를 불러오지 못했습니다. (로컬 환경에서는 netlify dev 로 실행하세요.)</p>';
             }
         }
 
@@ -1546,7 +1546,7 @@
                 if (!res.ok) throw new Error(data.error || '등록에 실패했습니다.');
 
                 form.reset();
-                showToast('방명록이 등록되었습니다. 감사합니다.');
+                showToast('후기가 등록되었습니다. 감사합니다.');
                 loadGuestbook();
             } catch (err) {
                 showToast(err.message || '네트워크 오류가 발생했습니다.', true);
