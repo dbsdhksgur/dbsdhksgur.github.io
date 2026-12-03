@@ -223,22 +223,58 @@
                     <span class="block text-xs text-artgold tracking-widest uppercase">미술과 술의 공감각적 큐레이션</span>
                 </div>
             </div>
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
-                <a href="#curation" class="hover:text-artgold transition-colors">전시관람 & 페어링</a>
-                <a href="#simulator" class="hover:text-artgold transition-colors">나만의 취향 도슨트</a>
+
+            <!-- 데스크톱 내비게이션: 핵심 항목 + 더보기 드롭다운 -->
+            <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
+                <a href="#curation" class="hover:text-artgold transition-colors">전시</a>
                 <a href="#events" class="hover:text-artgold transition-colors">아트 바(Bar)</a>
                 <a href="#spirits" class="hover:text-artgold transition-colors">술 이야기</a>
-                <a href="#about" class="hover:text-artgold transition-colors">기획 의도</a>
-                <a href="#faq" class="hover:text-artgold transition-colors">자주 묻는 질문</a>
-                <a href="#guestbook" class="hover:text-artgold transition-colors">후기</a>
-                <a href="#contact" class="hover:text-artgold transition-colors">연락처</a>
+                <a href="#about" class="hover:text-artgold transition-colors">소개</a>
+
+                <!-- 더보기 드롭다운 -->
+                <div class="relative group">
+                    <button type="button" class="flex items-center gap-1 hover:text-artgold transition-colors focus:outline-none">
+                        <span>더보기</span>
+                        <i class="fa-solid fa-chevron-down text-xs transition-transform group-hover:rotate-180"></i>
+                    </button>
+                    <!-- hover/focus 시 표시 (그룹 호버 + 포커스 내부) -->
+                    <div class="absolute right-0 top-full pt-3 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200">
+                        <div class="bg-artcard border border-gray-800 rounded-xl shadow-2xl py-2">
+                            <a href="#simulator" class="block px-4 py-2.5 text-gray-300 hover:text-artgold hover:bg-[#101217] transition-colors">취향 도슨트</a>
+                            <a href="#faq" class="block px-4 py-2.5 text-gray-300 hover:text-artgold hover:bg-[#101217] transition-colors">FAQ</a>
+                            <a href="#guestbook" class="block px-4 py-2.5 text-gray-300 hover:text-artgold hover:bg-[#101217] transition-colors">후기</a>
+                            <a href="#contact" class="block px-4 py-2.5 text-gray-300 hover:text-artgold hover:bg-[#101217] transition-colors">연락처</a>
+                        </div>
+                    </div>
+                </div>
             </nav>
-            <div class="flex items-center space-x-4">
-                <button onclick="openModal('ticketModal')" class="bg-artgold text-black px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-amber-400 transition-all shadow-lg shadow-artgold/20 flex items-center space-x-2">
+
+            <div class="flex items-center space-x-3">
+                <!-- 예약 버튼 (항상 표시) -->
+                <button onclick="openModal('ticketModal')" class="bg-artgold text-black px-4 sm:px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-amber-400 transition-all shadow-lg shadow-artgold/20 flex items-center space-x-2">
                     <i class="fa-solid fa-ticket"></i>
-                    <span>시음회 예약</span>
+                    <span class="hidden sm:inline">시음회 예약</span>
+                    <span class="sm:hidden">예약</span>
+                </button>
+                <!-- 모바일 햄버거 버튼 -->
+                <button onclick="toggleMobileMenu()" aria-label="메뉴 열기" class="md:hidden w-10 h-10 rounded-full border border-gray-700 text-gray-200 hover:text-artgold hover:border-artgold transition-colors flex items-center justify-center">
+                    <i id="mobileMenuIcon" class="fa-solid fa-bars"></i>
                 </button>
             </div>
+        </div>
+
+        <!-- 모바일 메뉴 패널 -->
+        <div id="mobileMenu" class="md:hidden hidden border-t border-gray-800 bg-artdark/95 backdrop-blur-md">
+            <nav class="max-w-7xl mx-auto px-4 py-3 flex flex-col text-sm font-medium">
+                <a href="#curation" onclick="closeMobileMenu()" class="py-3 border-b border-gray-800/60 text-gray-200 hover:text-artgold transition-colors">전시</a>
+                <a href="#events" onclick="closeMobileMenu()" class="py-3 border-b border-gray-800/60 text-gray-200 hover:text-artgold transition-colors">아트 바(Bar)</a>
+                <a href="#spirits" onclick="closeMobileMenu()" class="py-3 border-b border-gray-800/60 text-gray-200 hover:text-artgold transition-colors">술 이야기</a>
+                <a href="#about" onclick="closeMobileMenu()" class="py-3 border-b border-gray-800/60 text-gray-200 hover:text-artgold transition-colors">소개</a>
+                <a href="#simulator" onclick="closeMobileMenu()" class="py-3 border-b border-gray-800/60 text-gray-200 hover:text-artgold transition-colors">취향 도슨트</a>
+                <a href="#faq" onclick="closeMobileMenu()" class="py-3 border-b border-gray-800/60 text-gray-200 hover:text-artgold transition-colors">FAQ</a>
+                <a href="#guestbook" onclick="closeMobileMenu()" class="py-3 border-b border-gray-800/60 text-gray-200 hover:text-artgold transition-colors">후기</a>
+                <a href="#contact" onclick="closeMobileMenu()" class="py-3 text-gray-200 hover:text-artgold transition-colors">연락처</a>
+            </nav>
         </div>
     </header>
 
@@ -720,7 +756,10 @@
                 &copy; 2026 CANVAS & GLASS Art Exhibition & Spirits Pairing. All rights reserved. <br>
                 지나친 음주는 뇌졸중, 기억력 손상이나 치매를 유발합니다. 임신 중 음주는 기형아 출생 위험을 높입니다.
             </p>
-            <div class="flex space-x-6 text-xs">
+            <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs">
+                <a href="#guestbook" class="hover:text-artgold transition-colors">후기</a>
+                <a href="#contact" class="hover:text-artgold transition-colors">연락처</a>
+                <span class="text-gray-700">|</span>
                 <a href="#" class="hover:text-gray-300">이용약관</a>
                 <a href="#" class="hover:text-gray-300">개인정보처리방침</a>
                 <a href="#" class="hover:text-gray-300">문의하기</a>
@@ -1112,6 +1151,23 @@
             event.target.classList.remove('bg-artcard', 'text-gray-300', 'border', 'border-gray-800');
             event.target.classList.add('bg-artgold', 'text-black', 'shadow-md');
             renderArtworks(category);
+        }
+
+        // 모바일 햄버거 메뉴 토글
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('mobileMenuIcon');
+            const isHidden = menu.classList.toggle('hidden');
+            // 열렸으면 X, 닫혔으면 ☰
+            icon.classList.toggle('fa-bars', isHidden);
+            icon.classList.toggle('fa-xmark', !isHidden);
+        }
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('mobileMenuIcon');
+            menu.classList.add('hidden');
+            icon.classList.add('fa-bars');
+            icon.classList.remove('fa-xmark');
         }
 
         // Modal Controls
