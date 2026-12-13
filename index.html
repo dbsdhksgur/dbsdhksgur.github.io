@@ -377,7 +377,7 @@
                             <span id="quizProgressText">33% 완료</span>
                         </div>
                         <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
-                            <div id="quizProgressBar" class="bg-artgold h-full transition-all duration-300 w-1/3"></div>
+                            <div id="quizProgressBar" class="bg-artgold h-full transition-all duration-300 w-1/6"></div>
                         </div>
                     </div>
 
@@ -397,6 +397,8 @@
                     <span class="text-xs text-artgold uppercase tracking-widest font-semibold block mb-2">당신을 위한 큐레이션 완료</span>
                     <h3 id="resultTitle" class="serif-font text-2xl sm:text-3xl font-bold text-white mb-4"></h3>
                     <p id="resultDesc" class="text-gray-300 mb-8 max-w-xl mx-auto leading-relaxed"></p>
+                    <h4 id="resultDrinkTitle" class="serif-font text-xl sm:text-2xl font-bold text-white mb-3"></h4>
+                    <p id="resultDrinkDesc" class="text-gray-400 mb-8 max-w-xl mx-auto leading-relaxed"></p>
                     <div class="flex justify-center gap-4">
                         <button onclick="resetQuiz()" class="px-6 py-3 rounded-xl bg-artcard border border-gray-700 text-white font-medium hover:bg-gray-800 transition-all text-sm">
                             다시 테스트하기
@@ -979,7 +981,8 @@
                 abv: "45–74%",
                 tag: "허브 증류주",
                 desc: "향쑥(웜우드)·아니스·회향 등 허브를 침출해 만든 고도수 증류주. 영롱한 초록빛 때문에 '초록 요정(La Fée Verte)'이라 불리며, 19세기 파리 예술가들의 상징이었습니다. 물을 부으면 뿌옇게 변하는 '루슈(louche)' 현상이 매력입니다.",
-                notes: "강렬한 허브 향 · 쌉쌀달콤 · 묵직한 여운"
+                notes: "강렬한 허브 향 · 쌉쌀달콤 · 묵직한 여운",
+                quizTraits: ["herbal", "bitter", "bold"]
             },
             {
                 name: "싱글몰트 위스키",
@@ -989,7 +992,8 @@
                 abv: "40–46%",
                 tag: "몰트 증류주",
                 desc: "단일 증류소에서 맥아(몰트)만으로 만든 위스키. 오크통 숙성으로 깊은 색과 풍미를 얻습니다. 스코틀랜드 아일레이는 피트(이탄) 훈연의 스모키함이, 스페이사이드는 꿀·과일 향이 두드러지는 등 산지별 개성이 뚜렷합니다.",
-                notes: "스모키 피트 · 바닐라 · 말린 과일"
+                notes: "스모키 피트 · 바닐라 · 말린 과일",
+                quizTraits: ["smoky", "oak", "rich", "bold"]
             },
             {
                 name: "샴페인",
@@ -999,7 +1003,8 @@
                 abv: "12%",
                 tag: "스파클링 와인",
                 desc: "프랑스 샹파뉴 지방에서 전통 방식으로 병 내 2차 발효를 거친 스파클링 와인만을 부르는 이름입니다. 섬세하고 지속적인 기포, 구운 브리오슈·효모 향이 특징이며, 축하의 자리를 빛내는 대표적인 술입니다.",
-                notes: "복숭아 · 구운 빵 · 크리미한 기포"
+                notes: "복숭아 · 구운 빵 · 크리미한 기포",
+                quizTraits: ["sparkling", "fruity", "rich"]
             },
             {
                 name: "진",
@@ -1009,7 +1014,8 @@
                 abv: "37–50%",
                 tag: "보타니컬 증류주",
                 desc: "주니퍼 베리를 주 향으로 여러 보타니컬(허브·향신료·과일 껍질)을 더해 증류한 술. 17세기 네덜란드에서 약용으로 시작해 영국에서 대중화되었고, 토닉워터와 만나 세계에서 가장 사랑받는 하이볼 '진 토닉'이 되었습니다.",
-                notes: "주니퍼 · 시트러스 · 허브 가니쉬"
+                notes: "주니퍼 · 시트러스 · 허브 가니쉬",
+                quizTraits: ["botanical", "citrus", "crisp", "dry"]
             },
             {
                 name: "화이트 와인",
@@ -1019,7 +1025,8 @@
                 abv: "11–14%",
                 tag: "청포도 와인",
                 desc: "청포도를 껍질과 분리해 발효한 와인. 소비뇽 블랑은 풋풋한 풀잎·시트러스 향과 쨍한 산미가, 샤르도네는 둥글고 버터리한 풍미가 매력입니다. 차갑게 식혀 마실 때 향이 가장 생동감 있게 피어오릅니다.",
-                notes: "풋사과 · 레몬 · 미네랄"
+                notes: "풋사과 · 레몬 · 미네랄",
+                quizTraits: ["fruity", "citrus", "fresh", "acidic"]
             },
             {
                 name: "베르무트 & 아페리티프",
@@ -1029,7 +1036,8 @@
                 abv: "15–18%",
                 tag: "식전주",
                 desc: "와인에 허브·향신료를 더해 향을 입힌 가향 와인으로, 식욕을 돋우는 식전주(아페리티프)로 즐깁니다. 마티니·네그로니 같은 클래식 칵테일의 핵심 재료이며, 쌉쌀하면서도 은은한 단맛이 입맛을 깨웁니다.",
-                notes: "허브 · 쌉쌀한 단맛 · 시트러스 피니시"
+                notes: "허브 · 쌉쌀한 단맛 · 시트러스 피니시",
+                quizTraits: ["herbal", "bitter", "citrus", "spiced"]
             },
             {
                 name: "안동소주",
@@ -1039,7 +1047,8 @@
                 abv: "35–45%",
                 tag: "전통 증류식 소주",
                 desc: "쌀로 빚은 술을 소줏고리로 증류해 만드는 한국 전통 증류식 소주입니다. 주정에 물을 타서 만드는 대량 생산 '희석식 소주'(보통 16~20도)와는 근본이 다릅니다. 곡물을 발효·증류해 도수가 35~45도에 이르며, 인공 감미료 없이 쌀 본연의 맑고 깊은 향을 냅니다. 경북 안동의 명주로 무형문화재로 지정될 만큼 그 제법이 귀하게 이어져 왔습니다.",
-                notes: "맑은 곡물 향 · 깔끔한 목넘김 · 묵직한 여운"
+                notes: "맑은 곡물 향 · 깔끔한 목넘김 · 묵직한 여운",
+                quizTraits: ["grain", "traditional", "rich", "bold"]
             },
             {
                 name: "진도홍주",
@@ -1049,37 +1058,65 @@
                 abv: "38–40%",
                 tag: "전통 증류주",
                 desc: "전라남도 진도의 전통 증류주로, 쌀·보리로 빚은 술을 증류할 때 지초(芝草) 뿌리를 통과시켜 선명한 붉은빛과 은은한 약재 향을 얻는 것이 특징입니다. 루비처럼 맑은 붉은색이 아름다워 '홍주(紅酒)'라 불리며, 조주기능사 실기 칵테일 '진도(Jindo)'의 베이스로도 쓰입니다. 한국을 대표하는 지역 명주 중 하나입니다.",
-                notes: "지초의 붉은빛 · 은은한 약재 향 · 깔끔한 단맛"
+                notes: "지초의 붉은빛 · 은은한 약재 향 · 깔끔한 단맛",
+                quizTraits: ["herbal", "sweet", "traditional", "fruity"]
             }
         ];
 
         // Quiz Data
         const quizQuestions = [
             {
-                question: "오늘 당신의 감정 상태나 가장 끌리는 분위기는?",
+                question: "오늘 가장 끌리는 분위기는 무엇인가요?",
                 options: [
-                    { text: "폭발적인 열정과 밤의 감성", tag: "impressionism" },
-                    { text: "화려하고 로맨틱한 환희", tag: "expressionism" },
-                    { text: "상식을 깨는 낯선 상상력과 자유", tag: "surrealism" },
-                    { text: "고요하고 평화로운 자연의 숨결", tag: "impressionism" }
+                    { text: "강렬한 색과 움직임", artTrait: "expressionism" },
+                    { text: "낯설고 자유로운 상상", artTrait: "surrealism" },
+                    { text: "고요한 자연과 빛", artTrait: "impressionism" },
+                    { text: "한국 산수의 깊은 정서", artTrait: "korean" }
                 ]
             },
             {
-                question: "선호하는 술의 첫 번째 느낌(바디감)은?",
+                question: "선호하는 맛과 바디감은 무엇인가요?",
                 options: [
-                    { text: "묵직하고 깊은 향과 쓴맛의 여운", tag: "expressionism" },
-                    { text: "톡톡 튀는 탄산과 화려한 과일 향", tag: "expressionism" },
-                    { text: "청량하고 드라이하게 입안을 깨우는 맛", tag: "surrealism" },
-                    { text: "상큼하고 산뜻하게 퍼지는 산미", tag: "impressionism" }
+                    { text: "묵직하고 쌉쌀한 여운", drinkTraits: ["rich", "bitter"] },
+                    { text: "기포와 과일의 화사함", drinkTraits: ["sparkling", "fruity"] },
+                    { text: "청량하고 드라이한 맛", drinkTraits: ["crisp", "dry"] },
+                    { text: "맑은 곡물의 단단한 풍미", drinkTraits: ["grain", "traditional"] }
                 ]
             },
             {
-                question: "가장 가보고 싶은 예술의 거점은?",
+                question: "어떤 색감에 가장 마음이 가나요?",
                 options: [
-                    { text: "19세기 아를의 노란 카페", tag: "expressionism" },
-                    { text: "벨기에 브뤼셀의 초현실주의 살롱", tag: "surrealism" },
-                    { text: "프랑스 지베르니의 수련 정원", tag: "impressionism" },
-                    { text: "비엔나의 황금빛 궁전", tag: "expressionism" }
+                    { text: "황금빛과 따뜻한 색", artTrait: "expressionism" },
+                    { text: "깊고 낯선 푸른빛", artTrait: "surrealism" },
+                    { text: "부드러운 초록과 물빛", artTrait: "impressionism" },
+                    { text: "먹빛과 산의 색", artTrait: "korean" }
+                ]
+            },
+            {
+                question: "선호하는 술의 향은 무엇인가요?",
+                options: [
+                    { text: "허브와 향신료 향", drinkTraits: ["herbal", "spiced"] },
+                    { text: "훈연과 오크 향", drinkTraits: ["smoky", "oak"] },
+                    { text: "꽃과 잘 익은 과일 향", drinkTraits: ["fruity", "citrus"] },
+                    { text: "곡물과 쌀의 맑은 향", drinkTraits: ["grain"] }
+                ]
+            },
+            {
+                question: "어떤 공간에서 작품을 감상하고 싶나요?",
+                options: [
+                    { text: "화려한 장식의 살롱", artTrait: "expressionism" },
+                    { text: "상상력을 깨우는 낯선 전시실", artTrait: "surrealism" },
+                    { text: "빛이 머무는 정원", artTrait: "impressionism" },
+                    { text: "산을 바라보는 조용한 정자", artTrait: "korean" }
+                ]
+            },
+            {
+                question: "오늘 원하는 시음 경험과 여운은 어떤가요?",
+                options: [
+                    { text: "강렬하고 오래 남는 인상", drinkTraits: ["bold", "rich"] },
+                    { text: "가볍고 산뜻하게 이어지는 맛", drinkTraits: ["fresh", "crisp"] },
+                    { text: "쌉쌀한 허브가 남기는 여운", drinkTraits: ["bitter", "herbal"] },
+                    { text: "전통적인 풍미와 깊이", drinkTraits: ["traditional", "grain"] }
                 ]
             }
         ];
@@ -1306,7 +1343,7 @@
                         <span>${opt.text}</span>
                         <i class="fa-solid fa-chevron-right text-xs text-gray-600 group-hover:text-artgold transition-colors"></i>
                     `;
-                    btn.onclick = () => selectQuizOption(opt.tag);
+                    btn.onclick = () => selectQuizOption(opt);
                     optionsBox.appendChild(btn);
                 });
             } else {
@@ -1314,8 +1351,8 @@
             }
         }
 
-        function selectQuizOption(tag) {
-            userAnswers.push(tag);
+        function selectQuizOption(option) {
+            userAnswers.push({ artTrait: option.artTrait || null, drinkTraits: option.drinkTraits || [] });
             currentQuizStep++;
             renderQuiz();
         }
@@ -1324,25 +1361,47 @@
             document.getElementById('quizContainer').classList.add('hidden');
             document.getElementById('quizResultBox').classList.remove('hidden');
 
-            const scores = userAnswers.reduce((totals, category) => {
-                totals[category] = (totals[category] || 0) + 1;
-                return totals;
-            }, {});
-            const categories = [...new Set(userAnswers)];
-            const preferredCategory = categories.sort((a, b) =>
-                (scores[b] - scores[a]) || userAnswers.indexOf(a) - userAnswers.indexOf(b)
-            )[0];
-            const matchedArt = artworksData.find(art => art.category === preferredCategory) || artworksData[0];
-            const categoryLabels = {
+            function rankTraits(key) {
+                const scores = {};
+                const firstSeen = {};
+                userAnswers.forEach(answer => {
+                    const traits = key === 'drinkTraits' ? answer[key] : [answer[key]];
+                    traits.filter(Boolean).forEach(trait => {
+                        if (!(trait in scores)) {
+                            scores[trait] = 0;
+                            firstSeen[trait] = Object.keys(firstSeen).length;
+                        }
+                        scores[trait] += 1;
+                    });
+                });
+                return Object.keys(scores).sort((a, b) =>
+                    (scores[b] - scores[a]) || (firstSeen[a] - firstSeen[b])
+                ).map(trait => ({ trait, score: scores[trait] }));
+            }
+
+            const artRanking = rankTraits('artTrait');
+            const drinkRanking = rankTraits('drinkTraits');
+            const selectedArt = artRanking[0] || { trait: 'impressionism', score: 0 };
+            const selectedDrink = drinkRanking[0] || { trait: 'fresh', score: 0 };
+            const matchedArt = artworksData.find(art => art.category === selectedArt.trait) || artworksData[0];
+            const matchedDrink = spiritsData.find(spirit => spirit.quizTraits?.includes(selectedDrink.trait)) || spiritsData[0];
+            const artLabels = {
                 expressionism: '강렬하고 화려한 분위기',
                 surrealism: '낯설고 자유로운 상상력',
                 impressionism: '자연스럽고 산뜻한 감성',
                 korean: '한국적인 정서'
             };
-            const reason = categoryLabels[preferredCategory] || '선택한 취향';
+            const drinkLabels = {
+                rich: '묵직한 바디감', sparkling: '기포', crisp: '청량함', dry: '드라이함', grain: '곡물 풍미',
+                herbal: '허브 향', spiced: '향신료 향', smoky: '훈연 향', oak: '오크 향', citrus: '시트러스 향',
+                fruity: '과일 향', bold: '강렬한 인상', fresh: '산뜻함',
+                bitter: '쌉쌀한 여운', traditional: '전통적인 풍미'
+            };
 
-            document.getElementById('resultTitle').innerText = `${matchedArt.artist}의 「${matchedArt.title}」`;
-            document.getElementById('resultDesc').innerText = `응답에서 가장 많이 선택한 취향(${reason})을 반영했습니다. ${matchedArt.spirit} 페어링을 추천합니다. ${matchedArt.spiritDesc}`;
+            document.getElementById('resultTitle').innerText = `작품 추천: ${matchedArt.artist}의 「${matchedArt.title}」`;
+            document.getElementById('resultDesc').innerText = `작품 취향 점수 ${selectedArt.score}점 · ${artLabels[selectedArt.trait] || '선택한 분위기'}를 반영했습니다. ${matchedArt.spiritDesc}`;
+            document.getElementById('resultDrinkTitle').innerText = `술 추천: ${matchedDrink.name}`;
+            document.getElementById('resultDrinkDesc').innerText = `술 특성 점수 ${selectedDrink.score}점 · ${drinkLabels[selectedDrink.trait] || '선택한 술의 특성'}을 반영했습니다. ${matchedDrink.desc} ${matchedDrink.notes}`;
         }
 
         function resetQuiz() {
