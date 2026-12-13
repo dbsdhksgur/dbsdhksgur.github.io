@@ -133,7 +133,7 @@
             {
               "@type": "Question",
               "name": "시음회 예약은 어떻게 하나요?",
-              "acceptedAnswer": { "@type": "Answer", "text": "홈페이지의 '시음회 예약' 버튼을 눌러 성함, 연락처, 원하는 세션과 인원을 입력하면 예약 안내 문자가 발송됩니다. 세션은 금요일 20시, 토요일 19시, 일요일 17시에 진행됩니다." }
+              "acceptedAnswer": { "@type": "Answer", "text": "홈페이지의 '시음회 예약' 버튼을 눌러 성함, 연락처, 이메일, 원하는 세션과 인원을 입력하면 예약 내용을 이메일로 안내합니다. 세션은 금요일 20시, 토요일 19시, 일요일 17시에 진행됩니다." }
             },
             {
               "@type": "Question",
@@ -699,7 +699,7 @@
                     <span>시음회 예약은 어떻게 하나요?</span>
                     <i class="fa-solid fa-chevron-down text-artgold transition-transform group-open:rotate-180"></i>
                 </summary>
-                <p class="text-gray-300 leading-relaxed mt-4 text-sm">홈페이지의 '시음회 예약' 버튼을 눌러 성함, 연락처, 원하는 세션과 인원을 입력하면 예약 안내 문자가 발송됩니다. 세션은 금요일 20시, 토요일 19시, 일요일 17시에 진행됩니다.</p>
+                <p class="text-gray-300 leading-relaxed mt-4 text-sm">홈페이지의 '시음회 예약' 버튼을 눌러 성함, 연락처, 이메일, 원하는 세션과 인원을 입력하면 예약 내용을 이메일로 안내합니다. 세션은 금요일 20시, 토요일 19시, 일요일 17시에 진행됩니다.</p>
             </details>
 
             <details class="group bg-artcard rounded-2xl border border-gray-800 p-6 open:border-artgold/50 transition-all">
@@ -731,6 +731,7 @@
                     <label class="block text-xs font-medium text-gray-300 mb-1">메시지</label>
                     <textarea name="message" required maxlength="500" rows="3" placeholder="오늘의 감상을 남겨 주세요." class="w-full bg-[#101217] border border-gray-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-artgold resize-none"></textarea>
                 </div>
+                <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px" />
                 <button type="submit" id="guestbookSubmitBtn" class="w-full py-3.5 rounded-xl bg-artgold text-black font-bold hover:bg-amber-400 transition-all text-sm shadow-lg shadow-artgold/20 disabled:opacity-60 disabled:cursor-not-allowed">
                     후기 남기기
                 </button>
@@ -760,9 +761,9 @@
                 <a href="#guestbook" class="hover:text-artgold transition-colors">후기</a>
                 <a href="#contact" class="hover:text-artgold transition-colors">연락처</a>
                 <span class="text-gray-700">|</span>
-                <a href="#" class="hover:text-gray-300">이용약관</a>
-                <a href="#" class="hover:text-gray-300">개인정보처리방침</a>
-                <a href="#" class="hover:text-gray-300">문의하기</a>
+                <a href="terms.html" class="hover:text-gray-300">이용약관</a>
+                <a href="privacy.html" class="hover:text-gray-300">개인정보처리방침</a>
+                <a href="mailto:whywhy@kookmin.ac.kr" class="hover:text-gray-300">문의하기</a>
             </div>
         </div>
     </footer>
@@ -774,7 +775,7 @@
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
             <h3 class="serif-font text-2xl font-bold text-white mb-2">시음회 및 도슨트 예약</h3>
-            <p class="text-sm text-gray-400 mb-6">원하시는 세션과 날짜를 선택하시면 예약 안내 문자를 발송해 드립니다.</p>
+            <p class="text-sm text-gray-400 mb-6">예약 내용을 입력하시면 확인 메일을 보내드립니다.</p>
 
             <form id="bookingForm" onsubmit="handleBooking(event)" class="space-y-4">
                 <div>
@@ -807,7 +808,7 @@
                 </button>
             </form>
 
-            <!-- 예약 성사 + 모의 문자 발송 기록 (성공 시 폼 대신 표시) -->
+            <!-- 예약 성사 및 이메일 발송 안내 (성공 시 폼 대신 표시) -->
             <div id="bookingResult" class="hidden">
                 <div class="text-center mb-5">
                     <div class="inline-flex w-14 h-14 rounded-full bg-artgold/10 border border-artgold text-artgold items-center justify-center text-2xl mb-3">
@@ -815,20 +816,6 @@
                     </div>
                     <h4 class="serif-font text-xl font-bold text-white">예약이 성사되었습니다</h4>
                     <p id="bookingResultSummary" class="text-sm text-gray-400 mt-1"></p>
-                </div>
-
-                <!-- 모의 문자 발송 기록 (SMS 미리보기) -->
-                <div class="bg-[#101217] border border-gray-800 rounded-xl p-4">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-semibold text-artgold uppercase tracking-wider flex items-center gap-2">
-                            <i class="fa-solid fa-comment-sms"></i> 발송된 안내 문자 (모의)
-                        </span>
-                        <span id="bookingSmsTo" class="text-xs text-gray-500"></span>
-                    </div>
-                    <pre id="bookingSmsBody" class="text-sm text-gray-200 whitespace-pre-wrap font-sans leading-relaxed"></pre>
-                    <p class="text-[11px] text-gray-600 mt-3">
-                        * 실제 문자는 발송되지 않는 데모(모의) 모드입니다. 발송 기록은 서버에 저장됩니다.
-                    </p>
                 </div>
 
                 <!-- 이메일 발송 안내 -->
@@ -1071,7 +1058,7 @@
             {
                 question: "오늘 당신의 감정 상태나 가장 끌리는 분위기는?",
                 options: [
-                    { text: "폭발적인 열정과 밤의 감성", tag: "expressionism" },
+                    { text: "폭발적인 열정과 밤의 감성", tag: "impressionism" },
                     { text: "화려하고 로맨틱한 환희", tag: "expressionism" },
                     { text: "상식을 깨는 낯선 상상력과 자유", tag: "surrealism" },
                     { text: "고요하고 평화로운 자연의 숨결", tag: "impressionism" }
@@ -1337,11 +1324,25 @@
             document.getElementById('quizContainer').classList.add('hidden');
             document.getElementById('quizResultBox').classList.remove('hidden');
 
-            // Pick matched artwork based on answers
-            const matchedArt = artworksData[Math.floor(Math.random() * artworksData.length)];
-            
+            const scores = userAnswers.reduce((totals, category) => {
+                totals[category] = (totals[category] || 0) + 1;
+                return totals;
+            }, {});
+            const categories = [...new Set(userAnswers)];
+            const preferredCategory = categories.sort((a, b) =>
+                (scores[b] - scores[a]) || userAnswers.indexOf(a) - userAnswers.indexOf(b)
+            )[0];
+            const matchedArt = artworksData.find(art => art.category === preferredCategory) || artworksData[0];
+            const categoryLabels = {
+                expressionism: '강렬하고 화려한 분위기',
+                surrealism: '낯설고 자유로운 상상력',
+                impressionism: '자연스럽고 산뜻한 감성',
+                korean: '한국적인 정서'
+            };
+            const reason = categoryLabels[preferredCategory] || '선택한 취향';
+
             document.getElementById('resultTitle').innerText = `${matchedArt.artist}의 「${matchedArt.title}」`;
-            document.getElementById('resultDesc').innerText = `당신의 감성과 취향은 "${matchedArt.spirit}" 페어링과 가장 깊은 교감을 이룹니다. ${matchedArt.spiritDesc}`;
+            document.getElementById('resultDesc').innerText = `응답에서 가장 많이 선택한 취향(${reason})을 반영했습니다. ${matchedArt.spirit} 페어링을 추천합니다. ${matchedArt.spiritDesc}`;
         }
 
         function resetQuiz() {
@@ -1352,12 +1353,12 @@
             renderQuiz();
         }
 
-        // Booking Form Submission Handler — Netlify Function 경유로 Supabase 저장 + 모의 문자 발송
+        // Booking Form Submission Handler — Netlify Function 경유로 Supabase 저장 + 이메일 안내
         // 현재 세션에서 다루는 예약 상태
         //  - id:       서버가 부여한 예약 번호 (취소·수정 대상)
         //  - editing:  true면 폼 제출이 '수정(PUT)', false면 '신규(POST)'
         //  - phone:    결과 화면 표시용(마스킹)
-        let currentReservation = { id: null, editing: false, phone: '' };
+        let currentReservation = { id: null, manageToken: null, editing: false, phone: '' };
 
         async function handleBooking(event) {
             event.preventDefault();
@@ -1373,7 +1374,10 @@
                 session: form.session.value,
                 party_size: form.party_size.value,
             };
-            if (isEditing) payload.id = currentReservation.id;
+            if (isEditing) {
+                payload.id = currentReservation.id;
+                payload.manage_token = currentReservation.manageToken;
+            }
 
             btn.disabled = true;
             const originalText = btn.innerText;
@@ -1389,11 +1393,7 @@
                 if (!res.ok) throw new Error(data.error || '예약 처리에 실패했습니다.');
 
                 showBookingResult(data, phone);
-                showToast(
-                    isEditing
-                        ? '예약이 수정되었습니다. 변경된 안내 문자(모의)가 발송되었습니다.'
-                        : '예약이 성사되었습니다. 안내 문자(모의)가 발송되었습니다.'
-                );
+                showToast(isEditing ? '예약이 수정되었습니다. 이메일 발송 결과를 확인해 주세요.' : '예약이 접수되었습니다. 이메일 발송 결과를 확인해 주세요.');
             } catch (err) {
                 showToast(err.message || '네트워크 오류가 발생했습니다.', true);
             } finally {
@@ -1410,11 +1410,11 @@
         // 예약 결과 화면으로 전환
         function showBookingResult(data, phone) {
             const r = data.reservation || {};
-            const sms = data.sms || {};
             const email = data.email || {};
 
             // 이후 취소·수정을 위해 현재 예약 정보 보관
             currentReservation = {
+                manageToken: data.manage_token || currentReservation.manageToken,
                 id: r.id || null,
                 editing: false,
                 phone: phone,
@@ -1426,9 +1426,6 @@
 
             document.getElementById('bookingResultSummary').innerText =
                 `${r.name || ''}님 · ${r.session || ''} · ${r.party_size || ''}명 (예약번호 #${r.id || '-'})`;
-            document.getElementById('bookingSmsTo').innerText = `수신: ${maskPhone(phone)}`;
-            document.getElementById('bookingSmsBody').innerText = sms.message || '(문자 내용 없음)';
-
             // 이메일 발송 결과 안내
             const emailText = document.getElementById('bookingEmailText');
             if (emailText) {
@@ -1460,7 +1457,7 @@
                 const res = await fetch('/.netlify/functions/reservations', {
                     method: 'DELETE',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ id: currentReservation.id }),
+                    body: JSON.stringify({ id: currentReservation.id, manage_token: currentReservation.manageToken }),
                 });
                 const data = await res.json().catch(() => ({}));
                 if (!res.ok) throw new Error(data.error || '예약 취소에 실패했습니다.');
@@ -1505,7 +1502,7 @@
             if (cancelBtn) cancelBtn.disabled = false;
             if (editBtn) editBtn.disabled = false;
 
-            currentReservation = { id: null, editing: false, phone: '' };
+            currentReservation = { id: null, manageToken: null, editing: false, phone: '' };
         }
 
         // ===== Reviews / 후기 (Netlify Function + Supabase) =====
@@ -1563,6 +1560,7 @@
             const payload = {
                 nickname: form.nickname.value,
                 message: form.message.value,
+                website: form.website.value,
             };
 
             btn.disabled = true;

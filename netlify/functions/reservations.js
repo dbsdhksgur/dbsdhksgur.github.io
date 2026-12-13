@@ -1,6 +1,22 @@
 import { createClient } from "@supabase/supabase-js";
-import { buildReservationMessage, sendSms } from "./lib/sms.js";
+import { randomBytes, createHash, timingSafeEqual } from "node:crypto";
 import { buildReservationEmail, sendEmail } from "./lib/email.js";
+
+// 관리 토큰: 32바이트 무작위 → URL-safe base64 (원문은 응답으로 1회만 전달)
+function generateToken() {
+  return randomBytes(32).toString("base64url");
+}
+// 토큰 원문의 SHA-256 해시 (DB에는 이 해시만 저장)
+function hashToken(token) {
+  return createHash("sha256").update(String(token)).digest("hex");
+}
+// 타이밍 안전 비교 (토큰 해시 일치 확인)
+function tokensMatch(token, storedHash) {
+  if (!token || !storedHash) return false;
+  const a = Buffer.from(hashToken(token), "hex");
+  const b = Buffer.from(String(storedHash), "hex");
+  return a.length === b.length && timingSafeEqual(a, b);
+}
 
 // Supabase secret-key 클라이언트 (서버 전용).
 // 신규 키 체계의 secret 키(sb_secret_...)를 우선 사용하고,
@@ -14,7 +30,10 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_SECRET_KEY, {
   auth: { persistSession: false },
 });
 
-const jsonHeaders = { "Content-Type": "application/json; charset=utf-8" };
+const jsonHeaders = {
+  "Content-Type": "application/json; charset=utf-8",
+  "Cache-Control": "no-store",
+};
 
 function json(data, status) {
   return new Response(JSON.stringify(data), { status, headers: jsonHeaders });
@@ -44,33 +63,6 @@ function validateReservation(body) {
       : 1;
 
   return { value: { name, phone, email, session, party_size: safePartySize } };
-}
-
-// 모의 문자 발송 + 예약 행에 발송 결과 기록.
-async function sendAndRecordSms(reservation) {
-  const smsMessage = buildReservationMessage({
-    name: reservation.name,
-    session: reservation.session,
-    partySize: reservation.party_size,
-  });
-
-  let sms;
-  try {
-    sms = await sendSms({ to: reservation.phone, message: smsMessage });
-  } catch {
-    sms = { status: "failed", message: smsMessage, sentAt: new Date().toISOString() };
-  }
-
-  await supabase
-    .from("reservations")
-    .update({
-      sms_status: sms.status,
-      sms_message: sms.message,
-      sms_sent_at: sms.sentAt,
-    })
-    .eq("id", reservation.id);
-
-  return sms;
 }
 
 // 입력된 이메일로 예약 확인 메일 발송 + 예약 행에 발송 결과 기록.
@@ -135,20 +127,22 @@ export default async (req) => {
     const { value, error: vErr } = validateReservation(body);
     if (vErr) return json({ error: vErr }, 400);
 
+    const manageToken = generateToken();
+
     const { data: reservation, error } = await supabase
       .from("reservations")
-      .insert(value)
+      .insert({ ...value, reservation_token_hash: hashToken(manageToken) })
       .select("id, name, phone, email, session, party_size, created_at")
       .single();
 
     if (error) return json({ error: "예약 저장 중 오류가 발생했습니다." }, 500);
 
-    const sms = await sendAndRecordSms(reservation);
     const mail = await sendAndRecordEmail(reservation);
 
     return json(
       {
         ok: true,
+        manage_token: manageToken,
         reservation: {
           id: reservation.id,
           name: reservation.name,
@@ -157,7 +151,6 @@ export default async (req) => {
           party_size: reservation.party_size,
           created_at: reservation.created_at,
         },
-        sms: { status: sms.status, message: sms.message, sent_at: sms.sentAt },
         email: { status: mail.status, sent_at: mail.sentAt },
       },
       201
@@ -172,6 +165,15 @@ export default async (req) => {
     const { value, error: vErr } = validateReservation(body);
     if (vErr) return json({ error: vErr }, 400);
 
+    const { data: existing, error: lookupError } = await supabase
+      .from("reservations")
+      .select("reservation_token_hash")
+      .eq("id", id)
+      .maybeSingle();
+    if (lookupError || !existing || !tokensMatch(body.manage_token, existing.reservation_token_hash)) {
+      return json({ error: "예약 관리 토큰이 올바르지 않습니다." }, 403);
+    }
+
     const { data: reservation, error } = await supabase
       .from("reservations")
       .update(value)
@@ -183,8 +185,7 @@ export default async (req) => {
       return json({ error: "예약 수정 중 오류가 발생했거나 예약을 찾을 수 없습니다." }, 404);
     }
 
-    // 수정된 내용으로 다시 안내 문자·메일 발송
-    const sms = await sendAndRecordSms(reservation);
+    // 수정된 내용으로 이메일 안내를 다시 발송
     const mail = await sendAndRecordEmail(reservation);
 
     return json(
@@ -199,7 +200,6 @@ export default async (req) => {
           party_size: reservation.party_size,
           created_at: reservation.created_at,
         },
-        sms: { status: sms.status, message: sms.message, sent_at: sms.sentAt },
         email: { status: mail.status, sent_at: mail.sentAt },
       },
       200
@@ -210,6 +210,15 @@ export default async (req) => {
   if (method === "DELETE") {
     const id = parseId(body);
     if (!id) return json({ error: "취소할 예약 번호가 올바르지 않습니다." }, 400);
+
+    const { data: existing, error: lookupError } = await supabase
+      .from("reservations")
+      .select("reservation_token_hash")
+      .eq("id", id)
+      .maybeSingle();
+    if (lookupError || !existing || !tokensMatch(body.manage_token, existing.reservation_token_hash)) {
+      return json({ error: "예약 관리 토큰이 올바르지 않습니다." }, 403);
+    }
 
     const { data: deleted, error } = await supabase
       .from("reservations")

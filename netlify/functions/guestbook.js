@@ -53,6 +53,9 @@ export default async (req) => {
       });
     }
 
+    if (String(body.website ?? "").trim()) {
+      return new Response(JSON.stringify({ ok: true }), { status: 201, headers: jsonHeaders });
+    }
     const nickname = String(body.nickname ?? "").trim();
     const message = String(body.message ?? "").trim();
 
